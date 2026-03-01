@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heng Heap Guest House - Albums</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .album-img { transition: 0.4s; cursor: pointer; }
+        .album-img:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col md:flex-row min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-full md:w-64 bg-white shadow-xl md:fixed md:h-full z-50">
+        <div class="p-6">
+            <h1 class="text-xl font-bold text-yellow-600 mb-6">Heng Heap Guest House</h1>
+            <a href="index.html" class="block py-2 px-4 text-gray-600 hover:bg-yellow-50 hover:text-yellow-600 rounded-lg font-semibold transition">
+                  &lt; Back Home
+                </a> <br>
+            <div class="relative mb-6">
+                <input 
+                    type="text" 
+                    id="banSearch" 
+                    placeholder="Search Ban ID (e.g. 6083)..." 
+                    class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm"
+                >
+                <div class="absolute left-3 top-2.5 text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+            </div>
+
+            <nav id="banList" class="space-y-2">
+                
+                
+                <hr class="my-4 border-gray-100">
+
+                <a href="#" class="ban-item block py-2 px-4 text-gray-600 hover:bg-yellow-50 hover:text-yellow-600 rounded-lg transition">Ban 6083</a>
+                <a href="#" class="ban-item block py-2 px-4 text-gray-600 hover:bg-yellow-50 hover:text-yellow-600 rounded-lg transition">Ban 2042</a>
+                <a href="#" class="ban-item block py-2 px-4 text-gray-600 hover:bg-yellow-50 hover:text-yellow-600 rounded-lg transition">Ban 3110</a>
+                <a href="#" class="ban-item block py-2 px-4 text-gray-600 hover:bg-yellow-50 hover:text-yellow-600 rounded-lg transition">Ban 4500</a>
+                <a href="#" class="ban-item block py-2 px-4 text-gray-600 hover:bg-yellow-50 hover:text-yellow-600 rounded-lg transition">Ban 5921</a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 md:ml-64 p-8">
+        <header class="mb-12">
+            <h2 id="banTitle" class="text-4xl font-bold text-gray-800">Ban 6083</h2>
+            <p class="text-gray-500 mt-2">Showing all photo records for this unit.</p>
+        </header>
+
+        <!-- Ban Sections -->
+        <section id="ban6083" class="ban-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <img src="./ban1-1.jpg" class="w-full h-64 object-cover rounded-xl shadow-lg album-img" alt="Photo 1">
+            <img src="./ban1-2.jpg" class="w-full h-64 object-cover rounded-xl shadow-lg album-img" alt="Photo 2">
+            <img src="./ban1-3.jpg" class="w-full h-64 object-cover rounded-xl shadow-lg album-img" alt="Photo 3">
+            <img src="./ban1-4.jpg" class="w-full h-full object-cover rounded-xl shadow-lg album-img" alt="Photo 4">
+            <img src="./ban1-5.jpg" class="w-full h-full object-cover rounded-xl shadow-lg album-img" alt="Photo 5">
+        </section>
+
+        <section id="ban2042" class="ban-section hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <img src="./ban2-1.jpg" class="w-full h-64 object-cover rounded-xl shadow-lg album-img" alt="Photo 1">
+            <img src="./ban2-2.jpg" class="w-full h-64 object-cover rounded-xl shadow-lg album-img" alt="Photo 2">
+        </section>
+
+        <section id="ban3110" class="ban-section hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <p class="text-gray-500">No photos uploaded yet.</p>
+        </section>
+
+        <section id="ban4500" class="ban-section hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <p class="text-gray-500">No photos uploaded yet.</p>
+        </section>
+
+        <section id="ban5921" class="ban-section hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <p class="text-gray-500">No photos uploaded yet.</p>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        const banLinks = document.querySelectorAll('.ban-item');
+        const banSections = document.querySelectorAll('.ban-section');
+        const banTitle = document.getElementById('banTitle');
+
+        // Click to show corresponding Ban
+        banLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const banName = link.textContent.trim();   // e.g., "Ban 6083"
+                const banId = banName.replace("Ban ", "ban");
+
+                // Hide all sections
+                banSections.forEach(section => section.classList.add('hidden'));
+
+                // Show selected section
+                const activeSection = document.getElementById(banId);
+                if(activeSection){
+                    activeSection.classList.remove('hidden');
+                    banTitle.textContent = banName;
+                }
+            });
+        });
+
+        // Search filter
+        const searchInput = document.getElementById('banSearch');
+        searchInput.addEventListener('input', (e) => {
+            const searchValue = e.target.value.toLowerCase();
+            banLinks.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(searchValue) ? 'block' : 'none';
+            });
+        });
+    </script>
+
+</body>
+</html>
